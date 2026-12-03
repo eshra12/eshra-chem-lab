@@ -94,7 +94,7 @@ private fun ChemLabApp() {
     }
 }
 
-@Composable private fun NavItem(label: String, key: String, current: String, click: (String) -> Unit) { NavigationBarItem(selected = current == key, onClick = { click(key) }, icon = { Text(when(key){"home"->"⌂";"experiments"->"⚗";"history"->"◷";"plans"->"◇";else->"♙"}, fontSize=18.sp) }, label = { Text(label, fontSize=10.sp) }) }
+@Composable private fun NavItem(label: String, key: String, current: String, click: (String) -> Unit) { TextButton(onClick = { click(key) }) { Text(label, color = if (current == key) Teal else Color.Gray) } }
 
 @Composable private fun AuthScreen(onLogin: (SupabaseApi.Session) -> Unit) {
     var signup by remember { mutableStateOf(false) }; var name by remember { mutableStateOf("") }; var email by remember { mutableStateOf("") }; var pass by remember { mutableStateOf("") }; var busy by remember { mutableStateOf(false) }; var error by remember { mutableStateOf("") }
