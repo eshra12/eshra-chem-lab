@@ -1,4 +1,12 @@
-.ssh/
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
 .config/
+.ssh/
 storage/
 eshra-repo/

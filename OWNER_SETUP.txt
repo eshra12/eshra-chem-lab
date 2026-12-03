@@ -1,0 +1,11 @@
+ESHRA CHEM LAB OWNER BOOTSTRAP
+
+After running supabase/001_complete_setup.sql and registering the owner account in the Android app, run this SQL in Supabase SQL Editor (replace the email if needed):
+
+update public.profiles
+set role = 'owner'
+where email = 'YOUR_OWNER_EMAIL';
+
+Then sign out/in in the app and log into admin/index.html using that same email/password.
+
+Do not put service_role keys or database passwords in the project. The dashboard uses the public publishable key and relies on RLS.

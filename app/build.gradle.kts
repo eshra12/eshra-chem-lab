@@ -7,28 +7,17 @@ plugins {
 android {
     namespace = "com.eshra.chemlab"
     compileSdk = 35
-
     defaultConfig {
         applicationId = "com.eshra.chemlab"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
-
-        // Publishable/anon key is designed for client use; database access must be protected by RLS.
+        versionCode = 2
+        versionName = "1.0.0"
         buildConfigField("String", "SUPABASE_URL", "\"https://pzyerbdqllpknvzmstxm.supabase.co\"")
         buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_gFv7n_r_VAECHABYEnoqpg_WTz9OZ7W\"")
     }
-
-    buildFeatures {
-        compose = true
-        buildConfig = true
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+    buildFeatures { compose = true; buildConfig = true }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
 }
 
@@ -40,5 +29,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
