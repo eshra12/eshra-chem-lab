@@ -136,7 +136,6 @@ private fun ChemLabApp() {
         items(list){e->Card(colors=CardDefaults.cardColors(containerColor=White)){Column(Modifier.padding(16.dp)){Row(horizontalArrangement=Arrangement.SpaceBetween,modifier=Modifier.fillMaxWidth()){Text(e.optString("title"),fontWeight=FontWeight.Bold,color=Navy,fontSize=17.sp);if(e.optBoolean("is_premium")) Text("مدفوعة",color=Teal,fontSize=11.sp)};Text(e.optString("description"),color=Color.DarkGray);Text(e.optString("equation"),color=Teal,fontWeight=FontWeight.Bold);Text("المستوى: ${e.optString("level","مبتدئ")}",fontSize=11.sp,color=Color.Gray);Button(onClick={onRun(e)},enabled=!loading,colors=ButtonDefaults.buttonColors(containerColor=Teal)){Text(if(loading)"جاري التشغيل" else "ابدأ المحاكاة")}}}}
     }
 }
-@Composable private fun SimulationScreen(exp:JSONObject,onBack:()->Unit){val result=exp.optJSONObject("simulation_result")?:JSONObject();Column(Modifier.fillMaxSize().padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){TextButton(onClick=onBack){Text("← رجوع للمعمل")};Text(exp.optString("title"),fontSize=23.sp,fontWeight=FontWeight.Bold,color=Navy);Text("${exp.optString("equation")}",fontSize=20.sp,color=Teal,fontWeight=FontWeight.Bold);InfoCard("نتيجة المحاكاة",result.optString("summary",exp.optString("description")));InfoCard("الملاحظة العلمية",result.optString("observation","تم تسجيل التجربة في سجل حسابك."));Text("هذه محاكاة تعليمية رقمية. لا تستخدم المواد أو المعادلات هنا كتعليمات لتنفيذ تجربة فعلية.",color=Color.Gray,fontSize=12.sp)} }
 @Composable private fun PlansScreen(plans:JSONArray){val list=(0 until plans.length()).map{plans.getJSONObject(it)};LazyColumn(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){item{Text("الباقات والاشتراكات",fontSize=23.sp,fontWeight=FontWeight.Bold,color=Navy);Text("الاشتراك المدفوع يحتاج تفعيلًا من الإدارة بعد الدفع.",color=Color.Gray)};items(list){p->Card(colors=CardDefaults.cardColors(containerColor=White)){Column(Modifier.padding(16.dp)){Text(p.optString("name"),fontSize=19.sp,fontWeight=FontWeight.Bold,color=Navy);Text("${p.optInt("price_egp")} جنيه / ${p.optInt("duration_days")} يوم",color=Teal,fontWeight=FontWeight.Bold);Text(p.optString("description"));Text(p.optJSONArray("features")?.toString()?:"",fontSize=12.sp,color=Color.Gray)}}}}}
 @Composable private fun HistoryScreen(history:JSONArray){val list=(0 until history.length()).map{history.getJSONObject(it)};LazyColumn(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){item{Text("سجل التجارب",fontSize=23.sp,fontWeight=FontWeight.Bold,color=Navy)};if(list.isEmpty())item{InfoCard("السجل فارغ","ستظهر هنا التجارب التي تشغلها.")};items(list){h->InfoCard(h.optJSONObject("experiments")?.optString("title")?:"تجربة كيميائية",h.optString("result_summary"))}}}
 @Composable private fun PeriodicScreen(){val elements=listOf("H — هيدروجين — 1","He — هيليوم — 2","Li — ليثيوم — 3","C — كربون — 6","N — نيتروجين — 7","O — أكسجين — 8","Na — صوديوم — 11","Mg — مغنيسيوم — 12","Al — ألومنيوم — 13","Cl — كلور — 17","Fe — حديد — 26","Cu — نحاس — 29","Ag — فضة — 47","Au — ذهب — 79");LazyColumn(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){item{Text("دليل العناصر",fontSize=23.sp,fontWeight=FontWeight.Bold,color=Navy);Text("قائمة مختصرة — يمكن للمالك توسيع المحتوى من قاعدة البيانات لاحقًا.",color=Color.Gray)};items(elements){InfoCard(it,"عنصر كيميائي — افتح المرجع الدراسي لمعرفة تفاصيله وخصائصه.")}}}
@@ -163,3 +162,63 @@ private fun ChemLabApp() {
     }
 }
 @Composable private fun InfoCard(title:String,body:String){Card(colors=CardDefaults.cardColors(containerColor=White),shape=RoundedCornerShape(16.dp)){Column(Modifier.fillMaxWidth().padding(16.dp)){Text(title,fontWeight=FontWeight.Bold,color=Navy);Text(body,color=Color.DarkGray,fontSize=13.sp)}}}
+
+@Composable
+private fun StatCard(title: String, value: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = White)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                value,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Teal
+            )
+            Text(title, fontSize = 12.sp, color = Color.DarkGray)
+        }
+    }
+}
+
+@Composable
+private fun FeatureCard(
+    icon: String,
+    title: String,
+    description: String,
+    destination: String,
+    onNavigate: (String) -> Unit
+) {
+    Card(
+        onClick = { onNavigate(destination) },
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = White)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text(icon, fontSize = 30.sp)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    title,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Navy
+                )
+                Text(
+                    description,
+                    fontSize = 12.sp,
+                    color = Color.DarkGray
+                )
+            }
+            Text("‹", fontSize = 25.sp, color = Teal)
+        }
+    }
+}
