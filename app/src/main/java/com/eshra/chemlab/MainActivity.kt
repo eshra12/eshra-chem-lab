@@ -127,8 +127,7 @@ private fun ChemLabApp() {
         if(message.isNotBlank()) item { Text(message,color=Color(0xFFB3261E)) }
     }
 }
-@Composable private fun StatCard(title:String,value:String,modifier:Modifier=Modifier){ Card(modifier,colors=CardDefaults.cardColors(containerColor=White)){Column(Modifier.padding(15.dp)){Text(value,fontSize=25.sp,fontWeight=FontWeight.Bold,color=Teal);Text(title,fontSize=12.sp,color=Color.Gray)} } }
-@Composable private fun FeatureCard(icon:String,title:String,sub:String,key:String,go:(String)->Unit){ Card(onClick={go(key)},colors=CardDefaults.cardColors(containerColor=White),shape=RoundedCornerShape(18.dp)){Row(Modifier.fillMaxWidth().padding(16.dp),verticalAlignment=Alignment.CenterVertically){Text(icon,fontSize=28.sp);Spacer(Modifier.width(14.dp));Column{Text(title,color=Navy,fontWeight=FontWeight.Bold,fontSize=17.sp);Text(sub,color=Color.Gray,fontSize=12.sp)}}} }
+@Composable private fun SimulationScreen(exp: JSONObject, onBack: () -> Unit) { VirtualLabScreen(exp, onBack) }
 
 @Composable private fun ExperimentsScreen(data:JSONArray,loading:Boolean,onRun:(JSONObject)->Unit){
     val list=(0 until data.length()).map{data.getJSONObject(it)}
